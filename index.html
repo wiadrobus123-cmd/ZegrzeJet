@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zegrze Jet Virtual Airline</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --card:rgba(255,255,255,0.06);
+      --accent:#3fa9f5;
+      --accent2:#0b1f3a;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,0.7);
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:radial-gradient(circle at top, #0b1f3a, var(--bg));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    /* NAV */
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 30px;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav .logo{
+      font-weight:bold;
+      letter-spacing:2px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:15px;
+      font-size:14px;
+      opacity:0.8;
+    }
+
+    nav a:hover{opacity:1;}
+
+    /* HERO */
+    .hero{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:64px;
+      margin:0;
+      letter-spacing:4px;
+    }
+
+    .hero p{
+      max-width:600px;
+      color:var(--muted);
+      margin-top:10px;
+    }
+
+    .btn{
+      margin-top:20px;
+      padding:12px 25px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:#2d8ad0;
+    }
+
+    /* SECTIONS */
+    section{
+      padding:80px 20px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:20px;
+      border-radius:12px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    /* STATS */
+    .stats{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .stat{
+      text-align:center;
+    }
+
+    .stat h3{
+      font-size:32px;
+      margin:0;
+      color:var(--accent);
+    }
+
+    /* FORM */
+    form{
+      display:flex;
+      flex-direction:column;
+      max-width:400px;
+      margin:auto;
+      gap:10px;
+    }
+
+    input, textarea{
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      outline:none;
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      opacity:0.6;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ZEGRZE JET</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#fleet">Fleet</a>
+    <a href="#stats">Stats</a>
+    <a href="#apply">Apply</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>ZEGRZE JET</h1>
+  <p>Premium Virtual Airline Experience built for VATSIM & Simulation Enthusiasts. Fly realistic routes, join events, and build your aviation career.</p>
+  <button class="btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Join Now</button>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p style="text-align:center; color:var(--muted); max-width:800px; margin:auto;">
+    Zegrze Jet is a modern virtual airline inspired by real-world aviation operations. We focus on realism, training, and immersive flight simulation across VATSIM and Roblox platforms.
+  </p>
+</section>
+
+<section id="fleet">
+  <h2>Fleet</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Boeing 737-800</h3>
+      <p>Short & medium haul operations across Europe.</p>
+    </div>
+    <div class="card">
+      <h3>Airbus A320</h3>
+      <p>Efficient narrow-body aircraft for daily routes.</p>
+    </div>
+    <div class="card">
+      <h3>Business Jet</h3>
+      <p>VIP & charter operations for special flights.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <h2>Live Statistics</h2>
+  <div class="stats">
+    <div class="stat">
+      <h3 id="pilots">0</h3>
+      <p>Pilots</p>
+    </div>
+    <div class="stat">
+      <h3 id="flights">0</h3>
+      <p>Flights Completed</p>
+    </div>
+    <div class="stat">
+      <h3 id="routes">0</h3>
+      <p>Routes</p>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <h2>Join Zegrze Jet</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Email" required />
+    <textarea placeholder="Why do you want to join?" required></textarea>
+    <button class="btn" type="submit">Apply</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Zegrze Jet Virtual Airline | Built for Simulation Enthusiasts
+</footer>
+
+<script>
+  // fake live stats animation
+  let pilots = 12;
+  let flights = 184;
+  let routes = 37;
+
+  function animate(id, value){
+    let el = document.getElementById(id);
+    let i = 0;
+    let interval = setInterval(()=>{
+      el.innerText = i;
+      i++;
+      if(i > value) clearInterval(interval);
+    }, 20);
+  }
+
+  animate("pilots", pilots);
+  animate("flights", flights);
+  animate("routes", routes);
+
+  function submitForm(e){
+    e.preventDefault();
+    alert("Application submitted! We will contact you soon.");
+  }
+</script>
+
+</body>
+</html>
